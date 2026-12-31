@@ -336,12 +336,14 @@
       strip.append(card);
     });
     const gallery = $("#scrapbook-grid");
+    const columns = [create("div", "scrapbook-column"), create("div", "scrapbook-column")];
     CONTENT.gallery.forEach((key, index) => {
       const tile = create("div", "scrapbook-tile photo-stage");
       tile.style.setProperty("--tilt", `${index % 2 ? "-1.2" : "1.2"}deg`);
       addPhoto(tile, key, `Scrapbook memory ${index + 1}`, { interactive: true });
-      gallery.append(tile);
+      columns[Math.floor(index / Math.ceil(CONTENT.gallery.length / 2))].append(tile);
     });
+    gallery.append(...columns);
   }
 
   function initLanterns() {
