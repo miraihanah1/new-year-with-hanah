@@ -353,10 +353,9 @@ body.is-forever .forever-signature span { display: inline-block; animation: infi
   .film-card { flex-basis: 78vw; }
   .film-frame { height: 330px; }
   .film-photo { height: 238px; }
-  .scrapbook-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .scrapbook-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(5,auto); grid-auto-flow: column; gap: 10px; }
   .scrapbook-tile { min-height: 0; aspect-ratio: 4 / 3; }
-  .scrapbook-tile img { object-fit: contain; }
-  .scrapbook-tile:last-child { grid-column: span 2; min-height: 0; aspect-ratio: 16 / 9; }
+  .scrapbook-tile img { object-fit: cover; }
   .lantern-section, .promises-section, .capsule-section { padding: 90px 15px; }
   .lantern-garden { gap: 25px 10px; min-height: 0; }
   .lantern-item { width: calc(33.333% - 10px); min-width: 90px; }
