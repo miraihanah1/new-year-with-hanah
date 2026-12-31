@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1d">
+  <meta name="description" content="A little New Year's Eve love story from Adam to Hanah.">
+  <title>11:59 — Into Another Year With You</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="password-locked">
+  <div class="password-gate" id="site-password-gate" role="dialog" aria-modal="true" aria-labelledby="site-password-title">
+    <div class="password-card">
+      <p class="eyebrow">A LITTLE PRIVATE NOTE</p>
+      <h1 id="site-password-title">Just for you, Hanah.</h1>
+      <p>Type our little password to enter.</p>
+      <form class="password-form" id="site-password-form">
+        <label class="visually-hidden" for="site-password">Password</label>
+        <input id="site-password" type="password" autocomplete="off" placeholder="Our little password" required>
+        <button class="button button-gold" type="submit">Open our story <span aria-hidden="true">✦</span></button>
+      </form>
+      <p class="password-feedback" id="site-password-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">Skip to the story</a>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <div class="intro-screen" id="intro-screen" aria-label="Opening introduction">
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-copy" id="intro-copy" aria-live="polite" tabindex="-1"></div>
+    <div class="intro-signature" id="intro-signature" aria-hidden="true">
+      <span>Hanah.</span><small>A little something from Adam.</small>
+    </div>
+    <div class="intro-actions" id="intro-actions">
+      <button class="button button-gold" id="enter-button" type="button">Enter our universe <span aria-hidden="true">✦</span></button>
+      <button class="text-button" id="skip-intro" type="button">Skip intro</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#beginning" aria-label="Adam and Hanah, back to the beginning">A<span>♡</span>H</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Story navigation">
+      <a href="#beginning">Our Beginning</a><a href="#wrapped">2026 Wrapped</a><a href="#memories">Memories</a>
+      <a href="#letting-go">Letting Go</a><a href="#bucket-list">Bucket List</a><a href="#promises">Promises</a>
+      <a href="#countdown">Countdown</a><a href="#love-letter">Love Letter</a><a href="#time-capsule">Time Capsule</a><a href="#forever">Forever</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-button" id="music-top-toggle" type="button" aria-pressed="false" aria-label="Play background music" title="Play background music" hidden>♫</button>
+      <button class="icon-button" id="pause-motion" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations">Ⅱ</button>
+      <button class="icon-button" id="replay-intro" type="button" aria-label="Replay the opening" title="Replay opening">↺</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero full-scene" id="beginning" aria-labelledby="hero-title">
+      <div class="hero-photo photo-stage" id="hero-photo" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <button class="moon-button" id="moon-button" type="button" aria-label="A little message about the moon">☾</button>
+      <div class="hero-content">
+        <p class="eyebrow reveal">A little midnight story · 2026 → 2027</p>
+        <p class="hero-clock reveal" aria-label="Eleven fifty-nine">11:59</p>
+        <h1 id="hero-title" class="reveal">Into Another<br><em>Year With You</em></h1>
+        <p class="hero-copy reveal">I didn't start 2026 with you as my girlfriend,<br class="desktop-only"> but I get to start 2027 with you.</p>
+        <p class="couple-line reveal">Adam <span>♡</span> Hanah</p>
+        <p class="since-line reveal">Since 20.06.2026</p>
+      </div>
+      <a class="scroll-cue" href="#wrapped"><span>Our story continues</span><b aria-hidden="true">↓</b></a>
+      <div class="shooting-star-slot" id="shooting-star-slot" aria-label="A shooting star"></div>
+    </section>
+
+    <section class="wrapped-section section-shell" id="wrapped" aria-labelledby="wrapped-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">The year we found each other</p>
+        <h2 id="wrapped-title">Our 2026 <em>Wrapped</em></h2>
+        <p>One little look back at a year that became ours.</p>
+      </div>
+      <div class="wrapped-player reveal" id="wrapped-player" aria-roledescription="carousel" aria-label="Our 2026 Wrapped">
+        <div class="wrapped-scene" id="wrapped-scene" aria-live="polite"></div>
+        <div class="wrapped-controls">
+          <button class="round-button" type="button" id="wrapped-prev" aria-label="Previous story">←</button>
+          <div class="slide-indicators" id="slide-indicators" aria-label="Choose a story"></div>
+          <span class="slide-count" id="slide-count" aria-live="polite"></span>
+          <button class="round-button" type="button" id="wrapped-next" aria-label="Next story">→</button>
+        </div>
+        <p class="microcopy">Swipe, tap the arrows, or use your keyboard ← →</p>
+      </div>
+    </section>
+
+    <section class="memories-section section-shell" id="memories" aria-labelledby="memories-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Little frames from our first chapter</p>
+        <h2 id="memories-title">The moments I <em>keep</em></h2>
+        <p>Every ordinary day looks a little more golden with you in it.</p>
+      </div>
+      <div class="film-strip" id="film-strip" aria-label="A film strip of our memories"></div>
+      <div class="scrapbook-wrap reveal">
+        <p class="eyebrow">A little scrapbook</p>
+        <h3>Ten more reasons to smile</h3>
+        <div class="scrapbook-grid" id="scrapbook-grid"></div>
+      </div>
+    </section>
+
+    <section class="lantern-section full-scene" id="letting-go" aria-labelledby="lantern-title">
+      <div class="scene-stars" aria-hidden="true"></div>
+      <div class="section-heading reveal">
+        <p class="eyebrow">A softer kind of midnight</p>
+        <h2 id="lantern-title">Let's let a few things <em>go</em></h2>
+        <p>Tap each lantern when you're ready. We can carry the lessons, not the weight.</p>
+      </div>
+      <div class="lantern-garden" id="lantern-garden"></div>
+      <div class="lantern-revelation" id="lantern-revelation" aria-live="polite"></div>
+    </section>
+
+    <section class="bucket-section section-shell" id="bucket-list" aria-labelledby="bucket-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">A little list for all our tomorrows</p>
+        <h2 id="bucket-title">Twenty things to do <em>together</em></h2>
+        <p>Some big, some small. All better when it's with you.</p>
+      </div>
+      <div class="bucket-card reveal">
+        <div class="bucket-progress-copy"><span id="bucket-count">0 of 20 done</span><span id="bucket-percent">0%</span></div>
+        <div class="progress-track" role="progressbar" id="bucket-progress" aria-label="Bucket list progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bucket-progress-fill"></span></div>
+        <ul class="bucket-items" id="bucket-items"></ul>
+        <form class="add-item-form" id="add-item-form">
+          <label class="visually-hidden" for="new-bucket-item">Add an adventure</label>
+          <input id="new-bucket-item" type="text" maxlength="100" placeholder="Add our next little adventure…" autocomplete="off">
+          <button class="button button-outline" type="submit">Add it <span aria-hidden="true">＋</span></button>
+        </form>
+        <p class="bucket-done-message" id="bucket-done-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="promises-section full-scene" id="promises" aria-labelledby="promises-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Twelve little reminders, one for each month</p>
+        <h2 id="promises-title">Open when it's <em>time</em></h2>
+        <p>Each promise becomes available on the first day of its month, Kuala Lumpur time.</p>
+      </div>
+      <div class="envelope-grid" id="envelope-grid"></div>
+      <p class="microcopy reveal">The promises are dated for our year ahead. No rush, sayang.</p>
+    </section>
+
+    <section class="countdown-section full-scene" id="countdown" aria-labelledby="countdown-title">
+      <div class="countdown-backdrop photo-stage" id="countdown-photo" aria-hidden="true"></div>
+      <div class="countdown-shade"></div>
+      <div class="floating-photos" id="floating-photos" aria-hidden="true"></div>
+      <div class="countdown-content">
+        <p class="eyebrow reveal">Kuala Lumpur · GMT+8</p>
+        <h2 id="countdown-title" class="reveal">My last few moments<br>of <em>2026...</em></h2>
+        <p class="countdown-lede reveal">And there's nobody else I'd rather spend them with.</p>
+        <div class="countdown-clock" id="countdown-clock" aria-label="Time until the new year">
+          <div><strong id="days">000</strong><span>Days</span></div><i>:</i>
+          <div><strong id="hours">00</strong><span>Hours</span></div><i>:</i>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div><i>:</i>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p class="midnight-status" id="midnight-status" aria-live="polite"></p>
+        <button class="button button-gold countdown-replay" id="countdown-replay" type="button" hidden>Experience our midnight again ✦</button>
+      </div>
+      <div class="ten-count-overlay" id="ten-count-overlay" aria-live="assertive" aria-atomic="true" hidden></div>
+      <div class="celebration-message" id="celebration-message" aria-live="polite" hidden>
+        <p class="eyebrow">A new year, a new chapter</p>
+        <h2>HAPPY NEW YEAR</h2><p class="year-number">2027</p>
+        <p class="celebration-callout">Happy New Year, Sayang! ♡</p>
+        <p>My first New Year with you.<br>And hopefully, the first of many.</p>
+        <div class="celebration-photo photo-stage" id="celebration-photo"></div>
+        <div class="button-row"><button class="button button-gold" id="replay-celebration" type="button">Replay our midnight</button><a class="button button-outline" href="#love-letter">Keep going, my love ↓</a></div>
+      </div>
+    </section>
+
+    <section class="letter-section section-shell" id="love-letter" aria-labelledby="letter-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">A few words I wanted you to keep</p>
+        <h2 id="letter-title">For my <em>Hanah</em></h2>
+      </div>
+      <div class="letter-layout reveal">
+        <div class="letter-photo photo-stage" id="love-letter-photo"></div>
+        <article class="letter-paper">
+          <div class="letter-decoration" aria-hidden="true">♡</div>
+          <div class="letter-body" id="letter-body" aria-label="A letter from Adam to Hanah"></div>
+          <button class="text-button reveal-all" id="reveal-letter" type="button">Read it all at once</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="capsule-section full-scene" id="time-capsule" aria-labelledby="capsule-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">A note from us, for us</p>
+        <h2 id="capsule-title">The little <em>time capsule</em></h2>
+      </div>
+      <div class="capsule-card reveal" id="capsule-card">
+        <div class="capsule-glow" aria-hidden="true"></div>
+        <div class="capsule-box" aria-hidden="true"><span>♡</span></div>
+        <p class="capsule-intro">To the future version of us.</p>
+        <p>Somewhere in the future, there are two people who will look back at this moment and smile.</p>
+        <p>This little piece of our past is waiting for our future.</p>
+        <p class="capsule-date-line">Come back on <strong>31 December 2027</strong>.</p>
+        <div class="capsule-countdown" id="capsule-countdown" aria-live="polite"></div>
+        <button class="button button-gold" id="open-capsule" type="button" hidden>Open our time capsule ♡</button>
+        <article class="capsule-letter" id="capsule-letter" hidden></article>
+      </div>
+    </section>
+
+    <section class="forever-section full-scene" id="forever" aria-labelledby="forever-title">
+      <div class="forever-photo photo-stage" id="future-photo"></div>
+      <div class="forever-shade"></div>
+      <div class="forever-content reveal" id="forever-content">
+        <p class="eyebrow">One last thing, baby</p>
+        <h2 id="forever-title">Hanah...</h2>
+        <p class="forever-line" id="anniversary-question" hidden>Do you remember what I asked you during our six-month anniversary?</p>
+        <p class="forever-line forever-pause" id="forever-question" hidden>How about we make it forever? ♡</p>
+        <div class="forever-proposal" id="forever-proposal" hidden>
+          <p>Well, baby...</p>
+          <p>Forever starts with another year together.</p>
+          <div class="forever-prompt-photo photo-stage" id="prompt-photo"></div>
+          <p>Shall we make 2027 ours?</p>
+        </div>
+        <div class="forever-actions" id="forever-actions" hidden>
+          <button class="button button-gold" id="choose-yes" type="button">Let's make 2027 ours ♡</button>
+          <button class="button button-outline" id="choose-treat" type="button">Tapi Adam kena belanja dulu</button>
+        </div>
+        <div class="treat-reply" id="treat-reply" hidden>
+          <p>HAHAHA okay sayang, deal.</p><p>Asalkan dengan you.</p>
+          <button class="button button-gold" id="accept-deal" type="button">Okay deal, baby ♡</button>
+        </div>
+      </div>
+      <div class="forever-ending" id="forever-ending" hidden aria-live="polite">
+        <p>Here's to another year of us.</p><p>Another year of growing.</p><p>Another year of learning.</p><p>Another year of loving you.</p>
+        <p class="forever-signature">Adam <span>∞</span> Hanah</p>
+        <p class="forever-date">20.06.2026 — Forever</p>
+        <p class="final-message">You were my favourite part of 2026,<br>and you're the part I'm most excited to bring into 2027.</p>
+      </div>
+      <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="secret-date-section section-shell" aria-labelledby="date-title">
+      <div class="secret-date-card reveal">
+        <p class="eyebrow">A tiny secret for you</p>
+        <h2 id="date-title">Unlock a little memory</h2>
+        <p>Do you remember our special date?</p>
+        <form id="date-form" class="date-form">
+          <label class="visually-hidden" for="date-code">Enter our special date as six digits</label>
+          <input id="date-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" autocomplete="off">
+          <button class="button button-outline" type="submit">Unlock</button>
+        </form>
+        <p class="date-feedback" id="date-feedback" role="status" aria-live="polite"></p>
+        <div class="date-secret" id="date-secret" hidden>
+          <div class="date-photo photo-stage" id="beginning-photo"></div>
+          <p>Our first “I love you.” ♡</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="music-player" id="music-player" aria-label="Optional music player" hidden>
+      <audio id="background-audio" loop preload="none"></audio>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">♫</button>
+      <div class="music-controls"><span class="visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><label for="music-volume">Volume</label><input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.55"></div>
+      <iframe class="music-embed" id="music-embed" title="Kau Rumahku by Raissa Anggiani music player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+    </section>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
+      <div id="lightbox-content"></div>
+    </div>
+    <div class="modal-message" id="message-modal" role="dialog" aria-modal="true" aria-labelledby="modal-message-title" hidden>
+      <div class="modal-card"><button class="modal-close" type="button" aria-label="Close message">×</button><p class="eyebrow">A little note</p><p id="modal-message-title"></p></div>
+    </div>
+    <div class="envelope-modal" id="envelope-modal" role="dialog" aria-modal="true" aria-labelledby="envelope-modal-title" hidden>
+      <div class="envelope-letter"><button class="modal-close" type="button" aria-label="Close promise">×</button><p class="eyebrow" id="envelope-modal-month"></p><h2 id="envelope-modal-title"></h2><p id="envelope-modal-copy"></p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <button class="footer-heart" id="footer-heart" type="button" aria-label="A hidden note">♡</button>
+    <p>Made with love, a little bit of coding,<br>and a whole lot of missing you.</p>
+    <p class="footer-names">Adam <span>♡</span> Hanah</p>
+    <p>20 June 2026 — Forever</p>
+    <p class="footer-secret" id="footer-secret" hidden></p>
+    <p class="last-line">Of all the years I get to live, I'm glad I get to spend this one with you.</p>
+  </footer>
+</body>
+</html>
