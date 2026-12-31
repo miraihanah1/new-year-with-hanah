@@ -354,8 +354,9 @@ body.is-forever .forever-signature span { display: inline-block; animation: infi
   .film-frame { height: 330px; }
   .film-photo { height: 238px; }
   .scrapbook-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
-  .scrapbook-tile { min-height: 165px; }
-  .scrapbook-tile:last-child { grid-column: span 2; min-height: 190px; }
+  .scrapbook-tile { min-height: 0; aspect-ratio: 4 / 3; }
+  .scrapbook-tile img { object-fit: contain; }
+  .scrapbook-tile:last-child { grid-column: span 2; min-height: 0; aspect-ratio: 16 / 9; }
   .lantern-section, .promises-section, .capsule-section { padding: 90px 15px; }
   .lantern-garden { gap: 25px 10px; min-height: 0; }
   .lantern-item { width: calc(33.333% - 10px); min-width: 90px; }
@@ -377,7 +378,8 @@ body.is-forever .forever-signature span { display: inline-block; animation: infi
   .floating-photos .float-photo-3 { right: 8%; bottom: 5%; }
   .countdown-clock i { font-size: 1.2rem; }
   .letter-layout { grid-template-columns: 1fr; }
-  .letter-photo { min-height: 300px; max-height: 420px; }
+  .letter-photo { min-height: 0; max-height: none; aspect-ratio: 3 / 4; }
+  .letter-photo img { object-fit: contain; }
   .letter-paper { padding: 29px 23px; }
   .capsule-card { padding: 27px 20px; }
   .forever-section { min-height: 820px; padding: 100px 18px; }
