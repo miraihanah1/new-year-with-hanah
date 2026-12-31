@@ -358,6 +358,12 @@ body.is-forever .forever-signature span { display: inline-block; animation: infi
   .scrapbook-column { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .scrapbook-tile { min-height: 0; aspect-ratio: 4 / 3; }
   .scrapbook-tile img { object-fit: cover; object-position: center 10%; }
+  .scrapbook-tile[data-photo-key="gallery08"],
+  .scrapbook-tile[data-photo-key="gallery09"],
+  .scrapbook-tile[data-photo-key="gallery10"] { aspect-ratio: 1 / 1; }
+  .scrapbook-tile[data-photo-key="gallery08"] img,
+  .scrapbook-tile[data-photo-key="gallery09"] img,
+  .scrapbook-tile[data-photo-key="gallery10"] img { object-position: center; }
   .lantern-section, .promises-section, .capsule-section { padding: 90px 15px; }
   .lantern-garden { gap: 25px 10px; min-height: 0; }
   .lantern-item { width: calc(33.333% - 10px); min-width: 90px; }
